@@ -186,3 +186,32 @@ MIT
 `https://github.com/yu-sheng-new/LocalTranslate/archive/refs/heads/main.zip`
 
 > 下载后把 `.plugin.js` 放进 `%APPDATA%\BetterDiscord\plugins\` 即可。
+---
+
+## 给 AI Agent 的安装指南
+
+如果你在用 AI 终端（DSH / Claude Code / Cursor 等），把下面这段直接丢给它，它就能照做：
+
+> 帮我安装 `https://github.com/yu-sheng-new/LocalTranslate`：
+> 1. **先检测**，不要直接装：
+>    - `python --version` 是否 ≥ 3.10
+>    - BetterDiscord 是否已注入：`%LOCALAPPDATA%\Discord\app-*\resources\` 下是否有 `app\index.js`
+>    - `%APPDATA%\BetterDiscord\data\stable\plugins.json` 是否存在
+>    - C 盘剩余 ≥ 300MB
+> 2. 缺什么先告诉我，我同意后再下载安装
+> 3. 克隆仓库到临时目录
+> 4. 运行 `server/setup.ps1`（被拦截就用 `powershell -ExecutionPolicy Bypass -File server/setup.ps1`）
+> 5. 把 `discord-plugin/LocalTranslate.plugin.js` 复制到 `%APPDATA%\BetterDiscord\plugins\`
+> 6. 确认/写入 `plugins.json` 包含 `"LocalTranslate": true`
+> 7. 重启 Discord，然后 `curl http://127.0.0.1:8787/health` 验证，并翻译一句测试
+> 8. 最后报告：服务状态 / 插件状态 / 测试译文
+
+### 常见失败点
+
+| 现象 | 原因 | 处理 |
+|---|---|---|
+| `setup.ps1` 提示"无法加载脚本" | PowerShell 执行策略 | 加 `-ExecutionPolicy Bypass` |
+| 服务连不上 8787 | pythonw 没起来 | 手动 `python server\server.py` 看报错 |
+| 插件列表里没有它 | BD 没注入 / 被禁用 | 重跑 BD 安装器；或看 `plugins.json` 是否被 BD 改回 `false` |
+| raw 链接 404 / 重置 | 国内屏蔽 raw.githubusercontent | 用 jsDelivr 镜像（见上一节） |
+| 译文不出现 | 截断：消息本身含中文 | 这是设计行为，中文消息不翻 |
