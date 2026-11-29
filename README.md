@@ -170,3 +170,19 @@ Discord 消息
 ## 许可
 
 MIT
+---
+
+## 国内网络提示
+
+`raw.githubusercontent.com` 在国内常被重置，插件直链可能打不开。
+**内容完全一致**，可改用下面任一镜像：
+
+- jsDelivr（推荐，快）：
+  `https://fastly.jsdelivr.net/gh/yu-sheng-new/LocalTranslate@main/discord-plugin/LocalTranslate.plugin.js`
+- gh-proxy：
+  `https://gh-proxy.com/https://raw.githubusercontent.com/yu-sheng-new/LocalTranslate/main/discord-plugin/LocalTranslate.plugin.js`
+
+整包下载（github.com 一般可直连）：
+`https://github.com/yu-sheng-new/LocalTranslate/archive/refs/heads/main.zip`
+
+> 下载后把 `.plugin.js` 放进 `%APPDATA%\BetterDiscord\plugins\` 即可。
